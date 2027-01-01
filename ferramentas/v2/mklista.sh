@@ -4,7 +4,7 @@ k=$1;W=/home/claude/work;V=/home/claude/voz;M=/home/claude/musica
 node -e "
 let s=require('fs').readFileSync('$W/cfg_li_$k.js','utf8').replace('const CFG=','global.CFG=');eval(s);
 const T0=2.6,DT=2.2,N=CFG.items.length,TE=T0+N*DT+0.4;const v=[[0.3,'k:pm_alex',CFG.hookV,2.3]];const fx=[];
-CFG.items.forEach((it,i)=>{v.push([T0+i*DT+0.8,'k:am_michael',it[2],1.3]);fx.push('pop@'+(T0+i*DT).toFixed(2),'ding@'+(T0+i*DT+0.8).toFixed(2))});
+CFG.items.forEach((it,i)=>{v.push([T0+i*DT+0.8,'k:am_michael',it[2].replace(/ \/ /g,', '),1.5]);fx.push('pop@'+(T0+i*DT).toFixed(2),'ding@'+(T0+i*DT+0.8).toFixed(2))});
 v.push([TE+0.3,'k:pm_alex',CFG.endV||(CFG.end.replace(/<br>/g,' ').replace(/[^\p{L}\p{N} ?!,.]/gu,'').trim()+' Segue a gente!'),3.8]);
 require('fs').writeFileSync('$V/li_$k.json',JSON.stringify(v));require('fs').writeFileSync('/tmp/li_$k.fx',fx.join(','));console.log((TE+4.6).toFixed(2))" > /tmp/li_$k.dur
 DUR=$(cat /tmp/li_$k.dur)
