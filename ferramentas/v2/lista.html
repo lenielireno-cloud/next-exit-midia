@@ -6,14 +6,16 @@ function render(t){let h=`<div style="position:absolute;inset:0;background:linea
  if(t<T0){const a=io(t,0.1,0.4);
   h+=IMG(FX(CFG.ico),340,520-Math.sin(t*3)*14,400,`transform:scale(${pop(a)})`);
   h+=`<div class="abs big" style="top:1000px;font-size:96px;opacity:${io(t,0.3)}">${CFG.t1}</div>`;
-  h+=`<div class="abs" style="top:1330px;text-align:center"><span style="background:${G};color:#fff;font:800 50px Brico;padding:14px 34px;border-radius:20px;opacity:${io(t,0.9)}">Tente falar antes! 🗣️</span></div>`;
+  if(!CFG.wordMode)h+=`<div class="abs" style="top:1330px;text-align:center"><span style="background:${G};color:#fff;font:800 50px Brico;padding:14px 34px;border-radius:20px;opacity:${io(t,0.9)}">Tente falar antes! 🗣️</span></div>`;
  } else {
   h+=`<div style="position:absolute;left:40px;top:190px;background:${INK};color:#fff;font:800 50px Brico;padding:12px 28px;border-radius:18px">${CFG.tag}</div>`;
   CFG.items.forEach(([ic,pt,en],i)=>{const s=T0+i*DT;if(t<s)return;const a=io(t,s,0.3),b=io(t,s+0.8,0.25),y=300+i*138,cur=t<s+DT&&t<TE;
    h+=`<div style="position:absolute;left:40px;right:40px;top:${y}px;height:124px;background:${cur?'#fff':'rgba(255,255,255,.75)'};border:5px solid ${cur?G:'#e3d6bd'};border-radius:26px;opacity:${a};transform:translateX(${(1-ease(a))*-200}px)"></div>`;
    h+=IMG(FX(ic),62,y+10,104,`opacity:${a};transform:scale(${pop(a)})`);
-   h+=`<div style="position:absolute;left:190px;top:${y+34}px;font:700 ${pt.length>11?42:52}px Atk;color:#5a5a5a;opacity:${a}">${pt}</div>`;
-   h+=`<div style="position:absolute;right:76px;top:${y+26}px;font:800 ${en.length>16?44:en.length>14?50:(en.length>11?58:66)}px Brico;color:${G};opacity:${b};transform:scale(${pop(b)});transform-origin:right center">${en}</div>`;});
+   h+=`<div style="position:absolute;left:190px;top:${y+34}px;font:${CFG.wordMode?'900 60px Overpass;color:'+INK:'700 '+(pt.length>11?42:52)+'px Atk;color:#5a5a5a'};opacity:${a}">${pt}</div>`;
+   const tr=CFG.items[i][3];
+   if(tr)h+=`<div style="position:absolute;right:70px;top:${y+12}px;text-align:right;opacity:${b};transform:scale(${pop(b)});transform-origin:right center"><div style="font:800 50px Brico;color:${G}">${en}</div><div style="font:700 32px Atk;color:${B}">${tr}</div></div>`;
+   else h+=`<div style="position:absolute;right:76px;top:${y+26}px;font:800 ${en.length>16?44:en.length>14?50:(en.length>11?58:66)}px Brico;color:${G};opacity:${b};transform:scale(${pop(b)});transform-origin:right center">${en}</div>`;});
   if(t>=TE){const a=io(t,TE,0.4);h+=`<div style="position:absolute;inset:0;background:rgba(19,32,27,${0.82*a})"></div>
    <div class="abs big" style="top:640px;color:#fff;font-size:88px;opacity:${a}">${CFG.end}</div>
    <div class="abs" style="top:1080px;text-align:center;opacity:${io(t,TE+0.6)}"><span style="background:${Y};color:${INK};font:900 64px Overpass;padding:18px 40px;border-radius:24px;border:5px solid #fff">Segue a gente 💚</span></div>`}
