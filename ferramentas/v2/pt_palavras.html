@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head><body><div id="root"></div>
+<script src="lib.js"></script><script src="personagens.js"></script><script src="fluent.js"></script><script>
+var DUR=31;
+const IMG=(sv,x,y,w,ex='')=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;${ex}">${sv.replace('<svg','<svg width="100%" height="100%"')}</div>`;
+const W=[["THE","o, a, os, as"],["BE","ser / estar"],["TO","para"],["OF","de"],["AND","e"],["A","um, uma"],["IN","em, no, na"],["THAT","aquele, isso, que"],["HAVE","ter"],["I","eu"]];
+const TALK=[[0.3,3.1],[3.4,6.2],[6.6,10.6],[11,14.2],[27.2,30.5]];
+function render(t){let h=`<div style="position:absolute;inset:0;background:linear-gradient(#FFF6E5,#FFE9C2)"></div>`;
+ const talking=TALK.some(([a,b])=>t>a&&t<b),mo=Math.floor(t*7)%2;
+ if(t<3.3){h+=`<div class="abs big" style="top:330px;font-size:92px;line-height:1.15;opacity:${io(t,0.1)}">Quantas palavras<br>você precisa pra<br>entender <span style="color:${G}">90%</span><br>do inglês? 🤔</div>`}
+ else if(t<6.4){const a=io(t,3.3,0.35);h+=`<div class="abs big" style="top:380px;font-size:190px;color:${G};transform:scale(${pop(a)})">3.000</div><div class="abs big" style="top:620px;font-size:90px">palavras 🤯</div>`}
+ else if(t<10.8){h+=IMG(FX('brain'),380,250,320,`transform:scale(${pop(io(t,6.4,0.35))})`)+`<div class="abs big" style="top:620px;font-size:80px;line-height:1.2;opacity:${io(t,6.8)}">Parece muito?<br>Em português você já<br>conhece <span style="color:${G}">dezenas de<br>milhares!</span> 🇧🇷</div>`}
+ else if(t<14.5){const p=Math.min(1,(t-11.3)/1.6)*80;h+=`<div class="abs big" style="top:330px;font-size:84px;line-height:1.2">Com só <span style="color:${G}">2.000</span><br>você já entende</div><div class="abs big" style="top:560px;font-size:180px;color:${G}">${Math.round(p)}%</div><div style="position:absolute;left:120px;right:120px;top:820px;height:60px;border:6px solid ${INK};border-radius:30px;background:#fff"><div style="width:${p}%;height:100%;background:${G};border-radius:24px"></div></div>`}
+ else if(t<27){h+=`<div style="position:absolute;left:40px;top:190px;background:${INK};color:#fff;font:800 50px Brico;padding:12px 28px;border-radius:18px">Comece pelas mais usadas 👇</div>`;
+  W.forEach(([w,pt],i)=>{const s=14.9+i*1.15;if(t<s)return;const a=io(t,s,0.3),x=i%2,y=300+Math.floor(i/2)*200;
+   h+=`<div style="position:absolute;left:${40+x*510}px;top:${y}px;width:490px;height:176px;background:#fff;border:5px solid ${t<s+1.15?G:'#e3d6bd'};border-radius:26px;text-align:center;opacity:${a};transform:scale(${pop(a)})"><div style="font:900 74px Overpass;color:${G};margin-top:14px">${w}</div><div style="font:700 38px Atk;color:${B}">${pt}</div></div>`})}
+ else {const a=io(t,27,0.4);h+=`<div style="position:absolute;inset:0;background:${G}"></div><div class="abs big" style="top:360px;color:#fff;font-size:84px;line-height:1.2;opacity:${a}">Toda semana mais<br>palavras da lista!</div><div class="abs" style="top:720px;text-align:center;opacity:${io(t,27.6)}"><span style="background:${Y};color:${INK};font:900 68px Overpass;padding:18px 40px;border-radius:24px;border:5px solid #fff">Segue a gente 💚</span></div>`}
+ if(t<14.5||t>=27)h+=`<div style="position:absolute;left:0;top:1300px;width:1080px;height:620px;background:linear-gradient(transparent,rgba(0,0,0,.18))"></div>`+IMG(CH('alex',talking?(mo?'fala':'neutro'):'feliz'),260,1300-(talking?Math.abs(Math.sin(t*9))*10:0),580);
+ h+=brand('');document.getElementById('root').innerHTML=h}
+</script></body></html>
